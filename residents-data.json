@@ -133,7 +133,7 @@
           "fellowship": "Yes (SIM Fellowship)"
         },
         {
-          "name": "Alissa Sabatino",
+          "name": "Alissa Shepard",
           "degree": "DO",
           "year": 2025,
           "fellowship": "No"
@@ -151,28 +151,10 @@
           "fellowship": "Yes (US Fellowship)"
         },
         {
-          "name": "Doron Volcani",
-          "degree": "DO",
-          "year": 2025,
-          "fellowship": "No"
-        },
-        {
-          "name": "Hillary Judnarine",
-          "degree": "MD",
-          "year": 2024,
-          "fellowship": "Yes (SIM Fellowship/SJMC)"
-        },
-        {
           "name": "Emily O'Donnell",
           "degree": "MD",
           "year": 2024,
           "fellowship": "Yes (Ultrasound Fellowship/SJMC)"
-        },
-        {
-          "name": "Emanuel Lopez-Perez",
-          "degree": "MD",
-          "year": 2023,
-          "fellowship": "No"
         },
         {
           "name": "Kimberly Pham",
@@ -195,12 +177,6 @@
         {
           "name": "Scott Bugsch",
           "degree": "MD",
-          "year": 2022,
-          "fellowship": "No"
-        },
-        {
-          "name": "Jason Darr",
-          "degree": "DO",
           "year": 2022,
           "fellowship": "No"
         },
