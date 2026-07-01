@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni Atlas — Where They Go</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<style>
+  :root{
+    --ink:        #16324A;
+    --ink-soft:   #3E5A70;
+    --parchment:  #F7F3EA;
+    --panel:      #FFFDF8;
+    --line:       #E3DCC9;
+    --coral:      #C4572A;
+    --coral-soft: #E8B199;
+
+    --y2021:#1D4E64;
+    --y2022:#1B7A8C;
+    --y2023:#2FA595;
+    --y2024:#7FA84A;
+    --y2025:#E0A72C;
+    --y2026:#D8592E;
+
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .atlas-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:28px 20px 36px;
+  }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--coral);
+    font-weight:500;
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(28px,4vw,44px);
+    line-height:1.05;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+  }
+  .sub{
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:560px;
+    line-height:1.5;
+    margin:0 0 22px;
+  }
+  .stat-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:26px;
+  }
+  .stat-chip{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 16px;
+    min-width:104px;
+  }
+  .stat-chip .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:22px;
+    font-weight:500;
+    color:var(--ink);
+    display:block;
+    line-height:1.1;
+  }
+  .stat-chip .lbl{
+    font-size:11px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    align-items:center;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:16px;
+  }
+  .ctrl-group{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .ctrl-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin-right:4px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:6px 11px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:transparent;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .15s ease;
+    user-select:none;
+  }
+  .chip:hover{border-color:var(--ink-soft);}
+  .chip.active{
+    color:#fff;
+    border-color:transparent;
+  }
+  .chip[data-year="2021"].active{background:var(--y2021);}
+  .chip[data-year="2022"].active{background:var(--y2022);}
+  .chip[data-year="2023"].active{background:var(--y2023);}
+  .chip[data-year="2024"].active{background:var(--y2024); color:#1B2A0E;}
+  .chip[data-year="2025"].active{background:var(--y2025); color:#2A1D02;}
+  .chip[data-year="2026"].active{background:var(--y2026);}
+  .chip[data-degree].active{background:var(--ink);}
+
+  .search-wrap{margin-left:auto; display:flex; align-items:center; gap:8px;}
+  #search{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    padding:7px 12px;
+    border-radius:8px;
+    border:1.5px solid var(--line);
+    background:var(--parchment);
+    color:var(--ink);
+    width:190px;
+    outline:none;
+  }
+  #search:focus{border-color:var(--coral);}
+  #reset-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--coral);
+    background:none;
+    border:none;
+    cursor:pointer;
+    text-decoration:underline;
+    text-underline-offset:2px;
+    padding:4px;
+  }
+
+  /* ---------- map ---------- */
+  .map-card{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 10px 30px -14px rgba(22,50,74,.28);
+  }
+  #map{
+    width:100%;
+    height:min(70vh,620px);
+    min-height:420px;
+    background:#EAE6DA;
+  }
+
+  .legend{
+    position:absolute;
+    left:14px;
+    bottom:14px;
+    z-index:500;
+    background:rgba(255,253,248,.94);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    backdrop-filter:blur(2px);
+  }
+  .legend-title{
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:6px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .legend-scale{display:flex; align-items:center; gap:4px;}
+  .legend-dot{width:10px;height:10px;border-radius:50%;}
+  .legend-labels{display:flex; justify-content:space-between; margin-top:3px;}
+
+  .home-badge{
+    position:absolute;
+    right:14px;
+    bottom:14px;
+    z-index:500;
+    background:rgba(255,253,248,.94);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 13px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .home-dot{
+    width:11px;height:11px;
+    background:var(--ink);
+    border:2px solid var(--coral);
+    border-radius:3px;
+    transform:rotate(45deg);
+    flex:none;
+  }
+
+  /* ---------- leaflet overrides ---------- */
+  .leaflet-tooltip.alumni-tip{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+    box-shadow:0 8px 20px -10px rgba(22,50,74,.35);
+    font-family:'Inter',sans-serif;
+    max-width:250px;
+  }
+  .leaflet-tooltip.alumni-tip::before{border-top-color:var(--line);}
+  .tip-site{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:13.5px;
+    color:var(--ink);
+    margin-bottom:1px;
+  }
+  .tip-city{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    margin-bottom:7px;
+  }
+  .tip-res{
+    font-size:12px;
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .tip-res b{font-weight:600;}
+  .tip-res .deg{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--ink-soft);
+  }
+
+  footer.note{
+    margin-top:14px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+
+  @media (max-width:640px){
+    .search-wrap{margin-left:0; width:100%;}
+    #search{width:100%;}
+    .home-badge{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="atlas-wrap">
+
+  <p class="eyebrow">Alumni Atlas · Class of 2021–2026</p>
+  <h1>Where they go from here.</h1>
+  <p class="sub">Every fanned line starts at St. Joseph&rsquo;s Medical Center in Stockton and ends where a graduate is practicing today. Hover any pin for the names.</p>
+
+  <div class="stat-row">
+    <div class="stat-chip"><span class="num" id="stat-residents">59</span><span class="lbl">Residents placed</span></div>
+    <div class="stat-chip"><span class="num" id="stat-locations">45</span><span class="lbl">Practice sites</span></div>
+    <div class="stat-chip"><span class="num">13</span><span class="lbl">States reached</span></div>
+    <div class="stat-chip"><span class="num">6</span><span class="lbl">Graduating classes</span></div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Class</span>
+      <button class="chip" data-year="2021">2021</button>
+      <button class="chip" data-year="2022">2022</button>
+      <button class="chip" data-year="2023">2023</button>
+      <button class="chip" data-year="2024">2024</button>
+      <button class="chip" data-year="2025">2025</button>
+      <button class="chip" data-year="2026">2026</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Degree</span>
+      <button class="chip" data-degree="MD">MD</button>
+      <button class="chip" data-degree="DO">DO</button>
+    </div>
+    <div class="search-wrap">
+      <input id="search" type="text" placeholder="Search a name…" autocomplete="off">
+      <button id="reset-btn">reset</button>
+    </div>
+  </div>
+
+  <div class="map-card">
+    <div id="map"></div>
+    <div class="legend">
+      <div class="legend-title">Class year</div>
+      <div class="legend-scale">
+        <div class="legend-dot" style="background:var(--y2021)"></div>
+        <div class="legend-dot" style="background:var(--y2022)"></div>
+        <div class="legend-dot" style="background:var(--y2023)"></div>
+        <div class="legend-dot" style="background:var(--y2024)"></div>
+        <div class="legend-dot" style="background:var(--y2025)"></div>
+        <div class="legend-dot" style="background:var(--y2026)"></div>
+      </div>
+      <div class="legend-labels"><span>'21</span><span>'26</span></div>
+    </div>
+    <div class="home-badge">
+      <div class="home-dot"></div>
+      <span>St. Joseph&rsquo;s Medical Center — home program</span>
+    </div>
+  </div>
+
+  <footer class="note">
+    <span id="filtered-count">Showing all 59 residents across 45 sites.</span>
+    <span>Site coordinates are approximate (facility-level).</span>
+  </footer>
+
+</div>
+
+<script>
+let HOME, LOCATIONS;
+
+
+const YEAR_COLOR = {2021:'#1D4E64',2022:'#1B7A8C',2023:'#2FA595',2024:'#7FA84A',2025:'#E0A72C',2026:'#D8592E'};
+
+// ---- state ----
+let activeYears = new Set();
+let activeDegrees = new Set();
+let searchTerm = '';
+
+
+function initMap(data){
+  HOME = data.home;
+  LOCATIONS = data.locations;
+
+  const map = L.map('map', {scrollWheelZoom:false, zoomControl:true, minZoom:2, maxZoom:12})
+  .setView([39.5, -98.0], 4);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap &copy; CARTO',
+  subdomains: 'abcd',
+  maxZoom: 19
+}).addTo(map);
+
+// fit bounds to continental-ish spread
+const allPts = LOCATIONS.map(l => [l.lat, l.lng]).concat([[HOME.lat, HOME.lng]]);
+map.fitBounds(allPts, {padding:[36,36]});
+
+// ---- helpers ----
+function dominantYear(residents){
+  // most recent year present, used to color arcs/markers by "how recent"
+  return Math.max(...residents.map(r=>r.year));
+}
+
+function arcPoints(lat1, lng1, lat2, lng2, segments){
+  segments = segments || 60;
+  const latMid = (lat1+lat2)/2;
+  const lngMid = (lng1+lng2)/2;
+  const dx = lng2-lng1, dy = lat2-lat1;
+  const dist = Math.sqrt(dx*dx+dy*dy);
+  // perpendicular offset proportional to distance, capped
+  const offset = Math.min(dist*0.18, 6);
+  const nx = -dy/(dist||1), ny = dx/(dist||1);
+  const ctrlLat = latMid + ny*offset;
+  const ctrlLng = lngMid + nx*offset;
+  const pts = [];
+  for(let i=0;i<=segments;i++){
+    const t = i/segments;
+    const mt = 1-t;
+    const lat = mt*mt*lat1 + 2*mt*t*ctrlLat + t*t*lat2;
+    const lng = mt*mt*lng1 + 2*mt*t*ctrlLng + t*t*lng2;
+    pts.push([lat,lng]);
+  }
+  return pts;
+}
+
+function residentMatches(r){
+  const yearOk = activeYears.size===0 || activeYears.has(r.year);
+  const degOk = activeDegrees.size===0 || activeDegrees.has(r.degree);
+  const searchOk = !searchTerm || r.name.toLowerCase().includes(searchTerm);
+  return yearOk && degOk && searchOk;
+}
+
+function buildTooltip(loc, matchedResidents){
+  const rows = matchedResidents.map(r=>{
+    return `<div class="tip-res"><b>${r.name}</b> — <span class="deg">${r.degree} · Class of ${r.year}</span>${r.fellowship && r.fellowship!=="No" ? '<br><span class="deg">'+r.fellowship+'</span>' : ''}</div>`;
+  }).join('');
+  return `<div class="tip-site">${loc.label}</div><div class="tip-city">${loc.city}</div>${rows}`;
+}
+
+// ---- layers ----
+let arcLayer = L.layerGroup().addTo(map);
+let markerLayer = L.layerGroup().addTo(map);
+
+// home marker (fixed, distinct)
+const homeIcon = L.divIcon({
+  className: '',
+  html: '<div style="width:16px;height:16px;background:#16324A;border:3px solid #C4572A;border-radius:4px;transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.25);"></div>',
+  iconSize:[16,16], iconAnchor:[8,8]
+});
+L.marker([HOME.lat, HOME.lng], {icon:homeIcon, zIndexOffset:1000})
+  .bindTooltip(`<div class="tip-site">${HOME.label}</div><div class="tip-city">${HOME.city}</div>`, {className:'alumni-tip', direction:'top', offset:[0,-8]})
+  .addTo(map);
+
+function render(){
+  arcLayer.clearLayers();
+  markerLayer.clearLayers();
+
+  let shownResidentCount = 0;
+  let shownSiteCount = 0;
+
+  LOCATIONS.forEach(loc=>{
+    const matched = loc.residents.filter(residentMatches);
+    if(matched.length===0) return;
+
+    shownSiteCount++;
+    shownResidentCount += matched.length;
+
+    const isHomeSite = (loc.lat===HOME.lat && loc.lng===HOME.lng);
+    const yr = dominantYear(matched);
+    const color = YEAR_COLOR[yr] || '#16324A';
+
+    // arc from home to site (skip if site IS home)
+    if(!isHomeSite){
+      const pts = arcPoints(HOME.lat, HOME.lng, loc.lat, loc.lng);
+      L.polyline(pts, {
+        color: color,
+        weight: 1.6,
+        opacity: 0.55,
+        interactive: false
+      }).addTo(arcLayer);
+    }
+
+    // marker sized gently by resident count
+    const r = 5 + Math.min(matched.length,6)*1.6;
+    const marker = L.circleMarker([loc.lat, loc.lng], {
+      radius: r,
+      color: '#FFFDF8',
+      weight: 2,
+      fillColor: color,
+      fillOpacity: 0.92,
+      className: 'alumni-marker'
+    });
+    marker.bindTooltip(buildTooltip(loc, matched), {
+      className:'alumni-tip',
+      direction:'top',
+      offset:[0,-6],
+      sticky:true
+    });
+    marker.addTo(markerLayer);
+  });
+
+  const totalResidents = LOCATIONS.reduce((s,l)=>s+l.residents.length,0);
+  const noFilter = activeYears.size===0 && activeDegrees.size===0 && !searchTerm;
+  const countEl = document.getElementById('filtered-count');
+  if(noFilter){
+    countEl.textContent = `Showing all ${new Set(LOCATIONS.flatMap(l=>l.residents.map(r=>r.name))).size} residents across ${LOCATIONS.length} sites.`;
+  } else {
+    countEl.textContent = `Showing ${shownResidentCount} resident record${shownResidentCount===1?'':'s'} across ${shownSiteCount} site${shownSiteCount===1?'':'s'}.`;
+  }
+}
+
+// ---- controls wiring ----
+document.querySelectorAll('.chip[data-year]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const y = parseInt(btn.dataset.year,10);
+    if(activeYears.has(y)){ activeYears.delete(y); btn.classList.remove('active'); }
+    else { activeYears.add(y); btn.classList.add('active'); }
+    render();
+  });
+});
+document.querySelectorAll('.chip[data-degree]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const d = btn.dataset.degree;
+    if(activeDegrees.has(d)){ activeDegrees.delete(d); btn.classList.remove('active'); }
+    else { activeDegrees.add(d); btn.classList.add('active'); }
+    render();
+  });
+});
+document.getElementById('search').addEventListener('input', (e)=>{
+  searchTerm = e.target.value.trim().toLowerCase();
+  render();
+});
+document.getElementById('reset-btn').addEventListener('click', ()=>{
+  activeYears.clear();
+  activeDegrees.clear();
+  searchTerm='';
+  document.getElementById('search').value='';
+  document.querySelectorAll('.chip.active').forEach(c=>c.classList.remove('active'));
+  render();
+});
+
+render();
+}
+
+fetch('./residents-data.json')
+  .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(initMap)
+  .catch(err => {
+    console.error('Failed to load residents-data.json', err);
+    var el = document.getElementById('filtered-count');
+    if(el) el.textContent = 'Could not load resident data — please refresh, or contact the site admin if this persists.';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,832 @@
+{
+  "home": {
+    "lat": 37.9735,
+    "lng": -121.2952,
+    "label": "St. Joseph's Medical Center",
+    "city": "Stockton, CA \u2014 Program Home"
+  },
+  "locations": [
+    {
+      "lat": 38.4747,
+      "lng": -121.4494,
+      "label": "Methodist Hospital of Sacramento",
+      "city": "Sacramento, CA",
+      "residents": [
+        {
+          "name": "Saketh Akula",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        },
+        {
+          "name": "Omar Ezubeik",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 38.5921,
+      "lng": -121.4586,
+      "label": "Mercy General Hospital",
+      "city": "Sacramento, CA",
+      "residents": [
+        {
+          "name": "Saketh Akula",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        },
+        {
+          "name": "Omar Ezubeik",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 38.1215,
+      "lng": -121.265,
+      "label": "Adventist Health Lodi Memorial",
+      "city": "Lodi, CA",
+      "residents": [
+        {
+          "name": "Micah Bondoc",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        },
+        {
+          "name": "Alissa Sabatino",
+          "degree": "DO",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "Tayler Strange",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "John Muraski, Jr.",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        },
+        {
+          "name": "Christy Vong",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        },
+        {
+          "name": "Jordan Baker",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "No"
+        },
+        {
+          "name": "Michelle Wong",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.9735,
+      "lng": -121.2952,
+      "label": "St. Joseph's Medical Center",
+      "city": "Stockton, CA",
+      "residents": [
+        {
+          "name": "Micah Bondoc",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        },
+        {
+          "name": "Arash Farzan",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        },
+        {
+          "name": "Sarah Glenister",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "Yes (US Fellowship)"
+        },
+        {
+          "name": "Joseph Hoffman",
+          "degree": "DO",
+          "year": 2026,
+          "fellowship": "No"
+        },
+        {
+          "name": "Bahare Kazemi",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "Yes (SIM Fellowship)"
+        },
+        {
+          "name": "Alissa Sabatino",
+          "degree": "DO",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "Lisa Tenorio",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "Katya Trousset",
+          "degree": "DO",
+          "year": 2025,
+          "fellowship": "Yes (US Fellowship)"
+        },
+        {
+          "name": "Doron Volcani",
+          "degree": "DO",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "Hillary Judnarine",
+          "degree": "MD",
+          "year": 2024,
+          "fellowship": "Yes (SIM Fellowship/SJMC)"
+        },
+        {
+          "name": "Emily O'Donnell",
+          "degree": "MD",
+          "year": 2024,
+          "fellowship": "Yes (Ultrasound Fellowship/SJMC)"
+        },
+        {
+          "name": "Emanuel Lopez-Perez",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        },
+        {
+          "name": "Kimberly Pham",
+          "degree": "DO",
+          "year": 2023,
+          "fellowship": "No"
+        },
+        {
+          "name": "Juliana Thong",
+          "degree": "DO",
+          "year": 2023,
+          "fellowship": "Yes (SJMC Fellowship)"
+        },
+        {
+          "name": "Christy Vong",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        },
+        {
+          "name": "Scott Bugsch",
+          "degree": "MD",
+          "year": 2022,
+          "fellowship": "No"
+        },
+        {
+          "name": "Jason Darr",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "No"
+        },
+        {
+          "name": "Kyle Hill",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "Yes (US fellowship at SJMC)"
+        },
+        {
+          "name": "Samuel Kaplan",
+          "degree": "MD",
+          "year": 2021,
+          "fellowship": "No"
+        },
+        {
+          "name": "David Somers",
+          "degree": "MD",
+          "year": 2021,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 36.7563,
+      "lng": -119.7873,
+      "label": "Community Regional Medical Center",
+      "city": "Fresno, CA",
+      "residents": [
+        {
+          "name": "Alexander Chen",
+          "degree": "DO",
+          "year": 2026,
+          "fellowship": "Yes (US Fellowship)"
+        }
+      ]
+    },
+    {
+      "lat": 34.2769,
+      "lng": -118.7626,
+      "label": "Adventist Health Simi Valley",
+      "city": "Simi Valley, CA",
+      "residents": [
+        {
+          "name": "Joseph Hoffman",
+          "degree": "DO",
+          "year": 2026,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 33.828,
+      "lng": -117.9714,
+      "label": "West Anaheim Medical Center",
+      "city": "Anaheim, CA",
+      "residents": [
+        {
+          "name": "Cindy Nguyen",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 36.0067,
+      "lng": -115.035,
+      "label": "Henderson Hospital",
+      "city": "Henderson, NV",
+      "residents": [
+        {
+          "name": "Christy Reyes",
+          "degree": "MD",
+          "year": 2026,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.9765,
+      "lng": -121.7871,
+      "label": "Sutter Delta Medical Center",
+      "city": "Antioch, CA",
+      "residents": [
+        {
+          "name": "Ashley Sherfey",
+          "degree": "DO",
+          "year": 2026,
+          "fellowship": "No"
+        },
+        {
+          "name": "Federica Sarti",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 25.4832,
+      "lng": -80.4386,
+      "label": "Baptist Health Homestead Hospital",
+      "city": "Homestead, FL",
+      "residents": [
+        {
+          "name": "Talhia Escobar",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.3151,
+      "lng": -121.9101,
+      "label": "Santa Clara Valley Medical Center",
+      "city": "San Jose, CA",
+      "residents": [
+        {
+          "name": "Matthew Golubjatnikov",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "Winnie Lam",
+          "degree": "DO",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "Ian Tsun",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "Doron Volcani",
+          "degree": "DO",
+          "year": 2025,
+          "fellowship": "No"
+        },
+        {
+          "name": "Courtney Chinn",
+          "degree": "MD",
+          "year": 2024,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.8546,
+      "lng": -122.2528,
+      "label": "Alta Bates Summit Medical Center",
+      "city": "Berkeley, CA",
+      "residents": [
+        {
+          "name": "Malika Morar",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 38.5541,
+      "lng": -121.4547,
+      "label": "UC Davis Medical Center",
+      "city": "Sacramento, CA",
+      "residents": [
+        {
+          "name": "Brandon Phong",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "Yes (Sim/Med Ed Fellowship)"
+        }
+      ]
+    },
+    {
+      "lat": 33.3853,
+      "lng": -117.4064,
+      "label": "Naval Hospital Camp Pendleton",
+      "city": "Oceanside, CA",
+      "residents": [
+        {
+          "name": "Nicole Popp",
+          "degree": "DO",
+          "year": 2025,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 34.1256,
+      "lng": -118.2551,
+      "label": "Glendale Memorial Hospital & Health Center",
+      "city": "Glendale, CA",
+      "residents": [
+        {
+          "name": "Lisa Tenorio",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 40.954,
+      "lng": -73.047,
+      "label": "Mather Hospital",
+      "city": "Port Jefferson, NY",
+      "residents": [
+        {
+          "name": "James Williams",
+          "degree": "MD",
+          "year": 2025,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 31.4718,
+      "lng": -100.4287,
+      "label": "Shannon Clinic",
+      "city": "San Angelo, TX",
+      "residents": [
+        {
+          "name": "Patali Cheruku",
+          "degree": "MD",
+          "year": 2024,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 42.4292,
+      "lng": -123.3395,
+      "label": "Asante Three Rivers Medical Center",
+      "city": "Grants Pass, OR",
+      "residents": [
+        {
+          "name": "Jason Herfindahl",
+          "degree": "MD",
+          "year": 2024,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.7631,
+      "lng": -122.4581,
+      "label": "UCSF Medical Center",
+      "city": "San Francisco, CA",
+      "residents": [
+        {
+          "name": "Katherine Ku",
+          "degree": "DO",
+          "year": 2024,
+          "fellowship": "Yes (Anesthesia Critical Care Fellowship/UCSF)"
+        }
+      ]
+    },
+    {
+      "lat": 37.7663,
+      "lng": -122.2496,
+      "label": "Alameda Hospital",
+      "city": "Alameda, CA",
+      "residents": [
+        {
+          "name": "Ethan Luong",
+          "degree": "MD",
+          "year": 2024,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 38.5754,
+      "lng": -121.468,
+      "label": "Sutter Medical Center Sacramento",
+      "city": "Sacramento, CA",
+      "residents": [
+        {
+          "name": "David Maksimovich",
+          "degree": "DO",
+          "year": 2024,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 39.1457,
+      "lng": -121.5914,
+      "label": "Adventist Health and Rideout",
+      "city": "Marysville, CA",
+      "residents": [
+        {
+          "name": "Patrick Terrassa",
+          "degree": "MD",
+          "year": 2024,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.6291,
+      "lng": -122.0847,
+      "label": "St. Rose Hospital",
+      "city": "Hayward, CA",
+      "residents": [
+        {
+          "name": "Tai Wong",
+          "degree": "MD",
+          "year": 2024,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 25.4832,
+      "lng": -80.4386,
+      "label": "Homestead Hospital",
+      "city": "Homestead, FL",
+      "residents": [
+        {
+          "name": "Idemudia Idehen",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 28.4058,
+      "lng": -80.6048,
+      "label": "Brevard Physician Associates",
+      "city": "Cape Canaveral, FL",
+      "residents": [
+        {
+          "name": "Preston Jones, Jr.",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 28.32,
+      "lng": -80.6076,
+      "label": "Cocoa Beach Hospital",
+      "city": "Cocoa Beach, FL",
+      "residents": [
+        {
+          "name": "Preston Jones, Jr.",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 28.0836,
+      "lng": -80.6081,
+      "label": "Holmes Regional Medical Center",
+      "city": "Melbourne, FL",
+      "residents": [
+        {
+          "name": "Preston Jones, Jr.",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 26.7153,
+      "lng": -80.0533,
+      "label": "Palm Beach Hospital",
+      "city": "West Palm Beach, FL",
+      "residents": [
+        {
+          "name": "Preston Jones, Jr.",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 38.4435,
+      "lng": -122.7141,
+      "label": "Santa Rosa Memorial Hospital",
+      "city": "Santa Rosa, CA",
+      "residents": [
+        {
+          "name": "Emanuel Lopez-Perez",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 38.4526,
+      "lng": -122.6991,
+      "label": "Kaiser Permanente Santa Rosa",
+      "city": "Santa Rosa, CA",
+      "residents": [
+        {
+          "name": "Emanuel Lopez-Perez",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.9622,
+      "lng": -121.2894,
+      "label": "Dameron Hospital",
+      "city": "Stockton, CA",
+      "residents": [
+        {
+          "name": "John Muraski, Jr.",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.7994,
+      "lng": -121.2233,
+      "label": "Kaiser Permanente Manteca",
+      "city": "Manteca, CA",
+      "residents": [
+        {
+          "name": "John Muraski, Jr.",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 42.3382,
+      "lng": -71.1062,
+      "label": "Beth Israel Deaconess Medical Center",
+      "city": "Boston, MA",
+      "residents": [
+        {
+          "name": "Kristina Thomas",
+          "degree": "MD",
+          "year": 2023,
+          "fellowship": "Yes (Beth Israel/Harvard Fellowship)"
+        }
+      ]
+    },
+    {
+      "lat": 37.8025,
+      "lng": -121.2089,
+      "label": "Doctors Hospital of Manteca",
+      "city": "Manteca, CA",
+      "residents": [
+        {
+          "name": "Jason Darr",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.3574,
+      "lng": -121.8656,
+      "label": "Regional Medical Center of San Jose",
+      "city": "San Jose, CA",
+      "residents": [
+        {
+          "name": "Jason Darr",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 39.5994,
+      "lng": -110.8107,
+      "label": "Castleview Hospital",
+      "city": "Price, UT",
+      "residents": [
+        {
+          "name": "Kyle Hill",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "Yes (US fellowship at SJMC)"
+        }
+      ]
+    },
+    {
+      "lat": 32.8792,
+      "lng": -111.7862,
+      "label": "Banner Casa Grande Medical Center",
+      "city": "Casa Grande, AZ",
+      "residents": [
+        {
+          "name": "Justin Leach",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 40.784,
+      "lng": -73.701,
+      "label": "North Shore University Hospital",
+      "city": "Manhasset, NY",
+      "residents": [
+        {
+          "name": "Kandria Ledesma",
+          "degree": "MD",
+          "year": 2022,
+          "fellowship": "Yes (US fellowship in NY)"
+        }
+      ]
+    },
+    {
+      "lat": 38.9309,
+      "lng": -77.0126,
+      "label": "MedStar Washington Hospital Center",
+      "city": "Washington, DC",
+      "residents": [
+        {
+          "name": "Yoyoung Yang",
+          "degree": "DO",
+          "year": 2022,
+          "fellowship": "Yes (Critical Care Fellowship, MedStar Washington)"
+        }
+      ]
+    },
+    {
+      "lat": 43.0442,
+      "lng": -88.0326,
+      "label": "Froedtert & MCW / Milwaukee Regional Medical Center",
+      "city": "Milwaukee, WI",
+      "residents": [
+        {
+          "name": "Keona Childs",
+          "degree": "MD",
+          "year": 2021,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.7942,
+      "lng": -121.2531,
+      "label": "Kaiser Permanente Manteca",
+      "city": "Manteca, CA",
+      "residents": [
+        {
+          "name": "Pia Galindo",
+          "degree": "DO",
+          "year": 2021,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.3181,
+      "lng": -120.4661,
+      "label": "Mercy Medical Center Merced",
+      "city": "Merced, CA",
+      "residents": [
+        {
+          "name": "Hardeep Hunjan",
+          "degree": "DO",
+          "year": 2021,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 33.4568,
+      "lng": -112.0304,
+      "label": "Valleywise Health Medical Center",
+      "city": "Phoenix, AZ",
+      "residents": [
+        {
+          "name": "Brendan Leach",
+          "degree": "DO",
+          "year": 2021,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 37.4936,
+      "lng": -77.5346,
+      "label": "Chippenham Hospital",
+      "city": "Richmond, VA",
+      "residents": [
+        {
+          "name": "Matt Nottingham",
+          "degree": "MD",
+          "year": 2021,
+          "fellowship": "No"
+        }
+      ]
+    },
+    {
+      "lat": 39.2871,
+      "lng": -76.6274,
+      "label": "R Adams Cowley Shock Trauma Center",
+      "city": "Baltimore, MD",
+      "residents": [
+        {
+          "name": "Christine Ren",
+          "degree": "MD",
+          "year": 2021,
+          "fellowship": "Yes (Critical Care, Shock Trauma Center)"
+        }
+      ]
+    }
+  ]
+}
